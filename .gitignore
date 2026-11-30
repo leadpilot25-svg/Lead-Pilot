@@ -1,8 +1,21 @@
-node_modules/
-build/
+# Generated build files
 dist/
-coverage/
-.DS_Store
+dist-crm/
+dist-landing/
+dev-dist/
+
+# AI Studio temporary files
+.aistudio/
+
+# Recovery and backup files
+*.corrupted-backup
+*.zip-recovery
+
+# Local files
+node_modules/
 *.log
+firestore-debug.log
+
+# Environment files
 .env*
 !.env.example
