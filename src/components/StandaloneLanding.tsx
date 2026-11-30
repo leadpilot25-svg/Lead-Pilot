@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { ClientConfig } from '../types';
 import { LiveWebsitePreview } from './LiveWebsitePreview';
 import { MapPin, Star, CheckCircle, Search, TrendingUp, Phone, MessageSquare } from 'lucide-react';
@@ -27,6 +27,14 @@ interface StandaloneLandingProps {
  * - Click-to-call mobile buttons
  */
 export const StandaloneLanding: React.FC<StandaloneLandingProps> = ({ config }) => {
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    const title = (config.seo?.title || config.businessName || '').trim();
+    if (title) {
+      document.title = title;
+    }
+  }, [config.seo?.title, config.businessName]);
+
   // Ensure sample data notice and dev toggles are strictly OFF for client landing deployment
   const productionConfig: ClientConfig = {
     ...config,

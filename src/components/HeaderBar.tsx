@@ -1,9 +1,8 @@
 import React from 'react';
 import { ClientConfig } from '../types';
-import { Wrench, SlidersHorizontal, Code2, Sparkles, Building2, Eye, ShieldAlert } from 'lucide-react';
-
+import { Wrench, SlidersHorizontal, Code2, Sparkles, Eye } from 'lucide-react';
+import { LeadPilotLogo } from './LeadPilotLogo';
 import { AppTarget } from '../config/appTarget';
-import { ExternalLink } from 'lucide-react';
 
 interface HeaderBarProps {
   currentConfig: ClientConfig;
@@ -40,14 +39,12 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
         
         {/* Left: Branding & Info */}
         <div className="flex items-center gap-3">
-          <div className="bg-blue-600 p-2 rounded-lg flex items-center justify-center text-white shadow-md">
-            <Building2 className="w-5 h-5" />
-          </div>
+          <LeadPilotLogo size="md" className="shadow-md" />
           <div>
             {appMode === 'development' ? (
               <>
                 <h1 className="text-sm font-extrabold leading-tight text-white flex items-center gap-2">
-                  Local Trade Master Template Generator
+                  LeadPilot
                   <span className="bg-emerald-500/20 text-emerald-400 text-[10px] font-bold px-2 py-0.5 rounded border border-emerald-500/30">
                     Dev Mode
                   </span>
@@ -144,7 +141,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
                   : 'text-emerald-400 hover:text-white hover:bg-slate-700'
               }`}
             >
-              <Building2 className="w-3.5 h-3.5" />
+              <LeadPilotLogo size="xs" alt="" />
               LeadPilot CRM
             </button>
             {appMode === 'development' && (

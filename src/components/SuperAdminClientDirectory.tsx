@@ -38,6 +38,7 @@ import { auth } from '../firebase';
 import { TenantRecord, TenantStatus } from '../types';
 import { INDUSTRY_PRESETS } from '../presets/industryPresets';
 import { SuperAdminWebsiteEditor } from './SuperAdminWebsiteEditor';
+import { LeadPilotLogo } from './LeadPilotLogo';
 
 interface SuperAdminClientDirectoryProps {
   onSelectTenantScope?: (tenantId: string) => void;
@@ -504,20 +505,18 @@ export const SuperAdminClientDirectory: React.FC<SuperAdminClientDirectoryProps>
       <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl mb-8">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="bg-amber-500/10 border border-amber-500/30 p-3 rounded-xl text-amber-400 shadow-sm">
-              <ShieldCheck className="w-7 h-7" />
-            </div>
+            <LeadPilotLogo size="lg" className="shadow-sm" />
             <div>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <h1 className="text-xl sm:text-2xl font-black text-white tracking-tight">
-                  Super Admin Client Directory
+                  LeadPilot Admin Directory
                 </h1>
                 <span className="bg-amber-500/20 text-amber-300 text-[10px] font-extrabold px-2 py-0.5 rounded border border-amber-500/30">
                   ROOT ADMIN ONLY
                 </span>
               </div>
               <p className="text-xs sm:text-sm text-slate-400 mt-1">
-                Authorized platform view of all registered business client tenants across the database.
+                Authorized LeadPilot platform view of all registered business client tenants across the database.
               </p>
             </div>
           </div>

@@ -19,8 +19,8 @@ import {
 import { auth } from '../firebase';
 import { LeadPilotDashboard, CrmPrimaryNav } from './LeadPilotDashboard';
 import { SuperAdminClientDirectory } from './SuperAdminClientDirectory';
+import { LeadPilotLogo } from './LeadPilotLogo';
 import {
-  Building2,
   LogOut,
   ShieldCheck,
   UserCheck,
@@ -424,6 +424,16 @@ export const StandaloneCrm: React.FC<StandaloneCrmProps> = ({ defaultClientId = 
     };
   }, [activeClientId, currentUser, initialConfig, firestoreWebsiteConfig]);
 
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    if (!currentUser) {
+      document.title = 'LeadPilot — CRM Sign In';
+      return;
+    }
+    const brandName = (currentUser.businessName || resolvedConfig.businessName || '').trim();
+    document.title = brandName ? `${brandName} — LeadPilot` : 'LeadPilot';
+  }, [currentUser, resolvedConfig.businessName]);
+
   // Wait for initial Firebase Auth & Firestore profile/admin verification before rendering login or errors
   if (isAuthResolving && !currentUser) {
     return (
@@ -441,10 +451,10 @@ export const StandaloneCrm: React.FC<StandaloneCrmProps> = ({ defaultClientId = 
         <div className="w-full max-w-md">
           {/* Brand header */}
           <div className="text-center mb-8">
-            <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-blue-600 text-white shadow-xl shadow-blue-500/20 mb-4">
-              <Building2 className="w-8 h-8" />
+            <div className="flex justify-center mb-4">
+              <LeadPilotLogo size="xl" className="shadow-xl shadow-emerald-500/15" />
             </div>
-            <h1 className="text-2xl font-black text-white tracking-tight">LeadPilot Client CRM</h1>
+            <h1 className="text-2xl font-black text-white tracking-tight">LeadPilot</h1>
             <p className="text-sm text-slate-400 mt-1">
               Secure Customer Portal & Lead Management
             </p>
@@ -705,9 +715,7 @@ export const StandaloneCrm: React.FC<StandaloneCrmProps> = ({ defaultClientId = 
             onClick={() => handleSelectPrimaryNav('leads')}
             className="flex items-center gap-2.5 min-w-0 text-left cursor-pointer"
           >
-            <div className="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center shrink-0">
-              <Building2 className="w-4 h-4" />
-            </div>
+            <LeadPilotLogo size="sm" alt="LeadPilot" />
             <span className="text-sm sm:text-base font-bold text-white truncate whitespace-nowrap">
               {activeDisplayName}
             </span>

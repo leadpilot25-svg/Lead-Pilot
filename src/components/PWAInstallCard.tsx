@@ -13,7 +13,7 @@ export const PWAInstallCard: React.FC = () => {
     try {
       const outcome = await install();
       if (outcome === 'accepted') {
-        setInstallFeedback('LeadPilot CRM is being added to your home screen.');
+        setInstallFeedback('LeadPilot is being added to your home screen.');
       } else if (outcome === 'dismissed') {
         setInstallFeedback('Installation was dismissed. You can install anytime from here.');
       }
@@ -29,7 +29,7 @@ export const PWAInstallCard: React.FC = () => {
       <div className="pb-4 border-b border-slate-800">
         <h3 className="text-lg font-bold text-white">Install LeadPilot</h3>
         <p className="text-xs text-slate-400 mt-1">
-          Add LeadPilot CRM to your phone or desktop home screen for instant launch directly into your leads.
+          Add LeadPilot to your phone or desktop home screen for instant launch directly into your leads.
         </p>
       </div>
 
@@ -37,11 +37,11 @@ export const PWAInstallCard: React.FC = () => {
         <div className="flex items-center gap-4">
           <img
             src="/pwa-192x192.png"
-            alt="LeadPilot CRM icon"
+            alt="LeadPilot icon"
             className="w-14 h-14 rounded-2xl border border-slate-700/80 shrink-0"
           />
           <div className="min-w-0">
-            <div className="text-sm font-bold text-white">LeadPilot CRM</div>
+            <div className="text-sm font-bold text-white">LeadPilot</div>
             <div className="text-xs text-slate-400 mt-0.5">
               Opens directly at <span className="font-mono text-slate-300">/crm</span> in full-screen app mode
             </div>
@@ -51,7 +51,7 @@ export const PWAInstallCard: React.FC = () => {
         {isInstalled ? (
           <div className="p-4 rounded-xl bg-emerald-950/30 border border-emerald-500/40 text-xs text-emerald-200 flex items-center gap-2.5">
             <Check className="w-4 h-4 text-emerald-400 shrink-0" />
-            <span>LeadPilot CRM is already installed and running in app mode on this device.</span>
+            <span>LeadPilot is already installed and running in app mode on this device.</span>
           </div>
         ) : isInstallable ? (
           <div className="space-y-3">
@@ -97,7 +97,7 @@ export const PWAInstallCard: React.FC = () => {
             <p className="text-slate-400 leading-relaxed">
               {isAndroid
                 ? 'Open the Chrome menu (⋮) in the top-right corner and tap Add to home screen or Install app.'
-                : 'Open your browser menu or address-bar install icon and choose Install LeadPilot CRM (or Add to home screen on mobile Chrome).'}
+                : 'Open your browser menu or address-bar install icon and choose Install LeadPilot (or Add to home screen on mobile Chrome).'}
             </p>
           </div>
         )}
